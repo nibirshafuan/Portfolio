@@ -21,6 +21,8 @@ const navigation = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Video Resume', href: '#video-resume' },
+  { label: 'Achievements', href: '#achievements' },
   { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -49,8 +51,21 @@ const skills = [
 ]
 
 const projects = [
-  {
+{
     number: '01',
+    name: 'PizzaHub',
+    category: 'Full-Stack Food Ordering Platform',
+    image: '/projects/pizzahub.png',
+    description:
+      'A full-stack pizza ordering platform where customers can explore pizzas, manage their cart, place orders and track order status. Includes customer and vendor dashboards with order management.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Express.js', 'MongoDB', 'Better Auth', 'JWT'],
+    github: 'https://github.com/nibirshafuan/pizzahub-client',
+    backend: 'https://github.com/nibirshafuan/pizzahub-server',
+    live: 'https://pizzahub-client-beryl.vercel.app',
+    featured: true,
+  },
+  {
+    number: '02',
     name: 'Kindora',
     category: 'Full-Stack Development',
     image: '/projects/kindora.webp',
@@ -63,7 +78,7 @@ const projects = [
     featured: true,
   },
   {
-    number: '02',
+    number: '03',
     name: 'BazarDor',
     category: 'Full-Stack Web Application',
     image: '/projects/bazardor.webp',
@@ -75,7 +90,7 @@ const projects = [
     featured: true,
   },
   {
-    number: '03',
+    number: '04',
     name: 'FitLog',
     category: 'Fitness & API Integration',
     image: '/projects/fitlog.webp',
@@ -87,7 +102,7 @@ const projects = [
     featured: false,
   },
   {
-    number: '04',
+    number: '05',
     name: 'Dev Stack Builder',
     category: 'Frontend Development',
     image: '/projects/dev-stack-builder.webp',
@@ -98,6 +113,21 @@ const projects = [
     live: 'https://dev-stack-builder-psi.vercel.app/',
     featured: false,
   },
+]
+
+const achievements = [
+  { title: 'Introduction to Microsoft 365 Copilot', category: 'Microsoft 365 Copilot', image: '/achievements/microsoft-introduction.png' },
+  { title: 'Explore the Possibilities with Microsoft 365 Copilot', category: 'Microsoft 365 Copilot', image: '/achievements/microsoft-explore.png' },
+  { title: 'Create and Draft with Microsoft 365 Copilot', category: 'Microsoft 365 Copilot', image: '/achievements/microsoft-create-draft.png' },
+  { title: 'Edit and Transform Content', category: 'Microsoft 365 Copilot', image: '/achievements/microsoft-edit-transform.png' },
+  { title: 'Summarize and Simplify Information', category: 'Microsoft 365 Copilot', image: '/achievements/microsoft-summarize.png' },
+  { title: 'Optimize and Extend Microsoft 365 Copilot', category: 'Microsoft 365 Copilot', image: '/achievements/microsoft-optimize.png' },
+  { title: 'Ask Questions and Analyze Content', category: 'Microsoft 365 Copilot', image: '/achievements/microsoft-analyze.png' },
+  { title: 'Certificate of Appreciation', category: 'Recognition', image: '/achievements/appreciation-diu.png' },
+  { title: 'Basic Concept of Yarn Count', category: 'GoEdu', image: '/achievements/goedu-yarn-count.png' },
+  { title: 'Fundamentals of Dye', category: 'GoEdu', image: '/achievements/goedu-fundamentals-dye.png' },
+  { title: 'Introduction to Color', category: 'GoEdu', image: '/achievements/goedu-introduction-color.png' },
+  { title: 'Positivity – How to Build Positive Mentality', category: 'GoEdu', image: '/achievements/goedu-positivity.png' },
 ]
 
 function LinkedInIcon() {
@@ -132,6 +162,8 @@ function WhatsAppIcon() {
 }
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [achievementFilter, setAchievementFilter] = useState('All')
+  const filteredAchievements = achievementFilter === 'All' ? achievements : achievements.filter((item) => item.category === achievementFilter)
 
   const closeMenu = () => setMenuOpen(false)
 
@@ -422,6 +454,93 @@ function App() {
           </div>
         </section>
 
+        <section className="section video-section" id="video-resume">
+          <div className="container">
+            <div className="section-heading section-heading-row">
+              <div>
+                <p className="eyebrow">04 - VIDEO RESUME</p>
+                <h2>Meet me <span>in motion.</span></h2>
+              </div>
+              <p className="section-note">
+                A short introduction to my background, skills and career interests.
+              </p>
+            </div>
+            <div className="video-resume-card">
+              <div className="video-frame">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/zLB8UFGbepQ"
+                  title="Nibir Shafuan Video Resume"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+              <p className="video-caption">VIDEO RESUME / NIBIR SHAFUAN</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="section achievements-section" id="achievements">
+          <div className="container">
+            <div className="section-heading section-heading-row">
+              <div>
+                <p className="eyebrow">05 - ACHIEVEMENTS</p>
+                <h2>Learning & <span>recognition.</span></h2>
+              </div>
+              <p className="section-note">
+                Certifications and recognition earned through continuous learning.
+              </p>
+            </div>
+
+            <div className="achievement-filters">
+              {['All', 'Microsoft 365 Copilot', 'Recognition', 'GoEdu'].map((filter) => (
+                <button
+                  key={filter}
+                  type="button"
+                  className={`achievement-filter ${achievementFilter === filter ? 'active' : ''}`}
+                  onClick={() => setAchievementFilter(filter)}
+                >
+                  {filter}
+                </button>
+              ))}
+            </div>
+
+            {[
+              { category: 'Microsoft 365 Copilot', heading: 'Microsoft 365 Copilot Certificates' },
+              { category: 'Recognition', heading: 'DIU Recognition Certificate' },
+              { category: 'GoEdu', heading: 'GoEdu Certificates' },
+            ]
+              .filter((group) => achievementFilter === 'All' || achievementFilter === group.category)
+              .map((group) => {
+                const groupItems = filteredAchievements.filter((item) => item.category === group.category)
+
+                return (
+                  <section className="achievement-group" key={group.category}>
+                    <div className="achievement-group-heading">
+                      <p className="eyebrow">{group.category.toUpperCase()}</p>
+                      <h3>{group.heading}</h3>
+                      <span>{String(groupItems.length).padStart(2, '0')} CERTIFICATES</span>
+                    </div>
+                    <div className="achievements-grid">
+                      {groupItems.map((item, index) => (
+                        <article className="achievement-card" key={item.image}>
+                          <a className="achievement-image-link" href={item.image} target="_blank" rel="noreferrer" aria-label={`View ${item.title} certificate`}>
+                            <img src={item.image} alt={item.title} loading="lazy" />
+                            <span className="achievement-view">VIEW CERTIFICATE ↗</span>
+                          </a>
+                          <div className="achievement-details">
+                            <span className="achievement-category">{item.category}</span>
+                            <h3>{item.title}</h3>
+                            <span className="achievement-number">{String(index + 1).padStart(2, '0')}</span>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </section>
+                )
+              })}
+          </div>
+        </section>
         <section className="section education-section" id="education">
           <div className="container">
             <div className="section-heading">
@@ -519,6 +638,12 @@ function App() {
 }
 
 export default App
+
+
+
+
+
+
 
 
 
